@@ -10,7 +10,7 @@ from tools.cse_calculator import calculate_everclear_cpb_recipe
 from tools.cost_comparator import compare_everclear_tco_and_esg
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_API_KEY = ""
+DEFAULT_API_KEY = "st.secrets"
 
 
 def load_project_instructions() -> str:
