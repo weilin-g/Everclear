@@ -57,11 +57,11 @@ st.caption("整合 Everclear CPB 配方計算、成本與 ESG 比較、技術規
 
 with st.sidebar:
     st.header("⚙️ 系統設定")
-    api_key = st.text_input(
-        "Gemini API Key",
-        value=os.environ.get("GEMINI_API_KEY") or DEFAULT_API_KEY,
-        type="password",
-    )
+    api_key = (
+        st.secrets.get("GEMINI_API_KEY", "")
+        or os.environ.get("GEMINI_API_KEY", "")
+        or DEFAULT_API_KEY
+    ).strip()
     model_name = st.selectbox(
         "選擇模型",
         options=["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-4-neon"],
